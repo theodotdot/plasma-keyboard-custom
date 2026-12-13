@@ -1139,8 +1139,13 @@ bool InputListenerItem::sendUinputKey(QKeyEvent *event, bool press)
 
 void InputListenerItem::sendKeyEvent(int key, const QString &text)
 {
-    QKeyEvent pressEvent(QEvent::KeyPress, key, Qt::NoModifier, text);
-    QKeyEvent releaseEvent(QEvent::KeyRelease, key, Qt::NoModifier, text);
+    sendKeyEvent(key, text, Qt::NoModifier);
+}
+
+void InputListenerItem::sendKeyEvent(int key, const QString &text, Qt::KeyboardModifiers modifiers)
+{
+    QKeyEvent pressEvent(QEvent::KeyPress, key, modifiers, text);
+    QKeyEvent releaseEvent(QEvent::KeyRelease, key, modifiers, text);
     keyPressEvent(&pressEvent);
     keyReleaseEvent(&releaseEvent);
 }

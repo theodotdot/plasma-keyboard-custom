@@ -18,9 +18,11 @@
  * niri the input engine would have no input method and every tap would be
  * dropped with "input method is not set".
  *
- * This implementation forwards each virtual key to the focused object as a
- * normal QKeyEvent pair, which is exactly what InputListenerItem expects: its
- * keyPressEvent()/keyReleaseEvent() then send the key out through uinput.
+ * This implementation hands each virtual key to the application's key sink
+ * (InputListenerItem::sendKeyEvent()) when that is the focus object, so the
+ * key goes out through uinput exactly as the gamepad and voice paths do.
+ * Other focus objects, such as a text field in the keyboard's own UI, take a
+ * normal QKeyEvent pair instead.
  */
 class NiriInputMethod : public QVirtualKeyboardAbstractInputMethod
 {

@@ -151,6 +151,7 @@ public:
      * keyboard. Used by the gamepad handler to emit e.g. Backspace/Space.
      */
     Q_INVOKABLE void sendKeyEvent(int key, const QString &text);
+    void sendKeyEvent(int key, const QString &text, Qt::KeyboardModifiers modifiers);
 
     /**
      * Inserts @p text into the focused field, as if it had been typed.

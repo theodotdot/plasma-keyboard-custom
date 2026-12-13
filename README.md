@@ -40,6 +40,10 @@ The package is named `plasma-keyboard-custom-niri`, installs under `/usr`,
 and leaves the stock `plasma-keyboard` package alone. The unit sets
 `PLASMA_KEYBOARD_NIRI=1`; without it the keyboard expects KWin.
 
+How a key reaches the client on niri (and why Enter does not take the
+`QCoreApplication::sendEvent()` path), plus the keyboard-height setting used
+on the Thor, is described in [docs/niri-input-path.md](docs/niri-input-path.md).
+
 ### Install the latest release
 
 The quickest way is the [install script](install.sh): it takes the newest release, downloads the
